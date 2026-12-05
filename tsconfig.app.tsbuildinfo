@@ -1,0 +1,1 @@
+{"root":["./src/renderer/app.tsx","./src/renderer/main.tsx","./src/renderer/data/droneparts.ts","./src/renderer/scene/dronemodel.tsx","./src/renderer/scene/dronescene.tsx","./src/renderer/state/inspectionstore.ts","./src/renderer/ui/partdetails.tsx","./src/renderer/ui/partssidebar.tsx","./src/renderer/ui/toolbar.tsx"],"version":"5.7.3"}
