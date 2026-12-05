@@ -1,0 +1,6 @@
+import { DroneScene } from './scene/DroneScene'
+import { PartDetails } from './ui/PartDetails'
+import { PartsSidebar } from './ui/PartsSidebar'
+import { Toolbar } from './ui/Toolbar'
+import { useInspectionStore } from './state/inspectionStore'
+export default function App(){const selected=useInspectionStore(s=>s.selectedPartId);return <main className="app-shell"><header className="topbar"><div className="brand-mark">R5</div><div><p className="eyebrow">TECHNICAL FAMILIARIZATION</p><h1>RUDRA 5 <span>INSPECTION LAB</span></h1></div><div className="status"><i/> INTERACTIVE MODEL</div></header><section className="workspace"><PartsSidebar/><div className="viewport"><div className="viewport-label"><span>01 / AIRFRAME</span><span>DRAG TO ORBIT · SCROLL TO ZOOM</span></div><DroneScene/><Toolbar/></div>{selected?<PartDetails/>:<aside className="details empty-details"><p className="eyebrow">COMPONENT INSPECTION</p><h2>Select a component</h2><p>Choose a part or use the component index to explore the aircraft systems.</p><div className="hint">CLICK A PART ON THE MODEL TO BEGIN</div></aside>}</section><footer><span>TRAINING SIMULATION</span><span>Replace starter content with approved specifications.</span><span>RUDRA 5 · 3D LAB</span></footer></main>}

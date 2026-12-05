@@ -1,0 +1,4 @@
+import { ShieldCheck } from 'lucide-react'
+import { droneParts } from '../data/droneParts'
+import { useInspectionStore } from '../state/inspectionStore'
+export function PartDetails(){const id=useInspectionStore(s=>s.selectedPartId);const part=droneParts.find(p=>p.id===id);if(!part)return null;return <aside className="details"><p className="eyebrow">{part.group} / COMPONENT</p><h2>{part.name}</h2><p className="part-function">{part.function}</p><div className="detail-block"><h3>HOW IT WORKS</h3><p>{part.howItWorks}</p></div><div className="detail-block"><h3>INSPECTION POINTS</h3><ul>{part.inspection.map(x=><li key={x}>{x}</li>)}</ul></div><div className="source-note"><ShieldCheck size={16}/><span>Introductory content. Verify procedures and specifications against approved documentation.</span></div></aside>}
