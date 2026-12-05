@@ -11,7 +11,9 @@ Desktop starter built with Vite, React, TypeScript, Electron, Three.js, and Reac
 
 ## 3D model
 
-The current scene is a procedural placeholder. Add the approved, component-separated drone model at `public/models/rudra-5.glb`. Use clear node names such as `Motor_FL`, `Propeller_FL`, and `Battery_Main`, then map them to `src/renderer/data/droneParts.ts`.
+Place the current generic drone model at `public/models/drone.glb`. The viewer loads and centers the GLB automatically. For component selection, give model nodes clear names such as `Motor_FL`, `Propeller_FL`, `Battery_Main`, `Camera`, `Frame`, and `Antenna`, then map those names to `modelNames` in `src/renderer/data/droneParts.ts`.
+
+When the Rudra 5 model is ready, replace `drone.glb` with that model and update the component name mappings and descriptions to match its actual parts. A component-separated GLB makes part selection work best.
 
 Starter component descriptions are educational copy, not approved maintenance instructions or product specifications.
 
