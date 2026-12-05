@@ -1,3 +1,3 @@
-import { Box,RotateCcw,Tags } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useInspectionStore } from '../state/inspectionStore'
-export function Toolbar(){const exploded=useInspectionStore(s=>s.exploded);const setExploded=useInspectionStore(s=>s.setExploded);const toggle=useInspectionStore(s=>s.toggleHotspots);const select=useInspectionStore(s=>s.selectPart);return <div className="toolbar"><button onClick={()=>setExploded(!exploded)}><Box size={16}/>{exploded?'Assemble':'Exploded view'}</button><button onClick={toggle}><Tags size={16}/>Part labels</button><button onClick={()=>{select(null);setExploded(false)}}><RotateCcw size={16}/>Reset</button></div>}
+export function Toolbar(){const select=useInspectionStore(s=>s.selectPart);return <div className="toolbar"><button onClick={()=>select(null)}><RotateCcw size={16}/>Clear selection</button></div>}
