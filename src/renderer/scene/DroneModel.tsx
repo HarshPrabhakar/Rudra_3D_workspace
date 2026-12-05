@@ -1,4 +1,5 @@
 import { Component, useEffect, useMemo, type ErrorInfo, type ReactNode } from 'react'
+import { type ThreeEvent } from '@react-three/fiber'
 import { Html, useGLTF } from '@react-three/drei'
 import { Box3, Color, Group, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import { droneParts } from '../data/droneParts'
@@ -24,7 +25,7 @@ function partForObject(object: Object3D | null) {
   return undefined
 }
 
-function LoadedDrone() {
+function LoadedDrone({ onReady }: { onReady: () => void }) {
   const { scene } = useGLTF(MODEL_PATH)
   const selectedId = useInspectionStore(state => state.selectedPartId)
   const selectPart = useInspectionStore(state => state.selectPart)
@@ -50,6 +51,8 @@ function LoadedDrone() {
     return normalized
   }, [scene])
 
+  useEffect(() => { onReady() }, [onReady])
+
   useEffect(() => {
     model.traverse(node => {
       if (!(node instanceof Mesh)) return
@@ -64,19 +67,19 @@ function LoadedDrone() {
     })
   }, [model, selectedId])
 
-  return <primitive object={model} onClick={event => {
+  return <primitive object={model} onClick={(event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation()
     const part = partForObject(event.object)
     if (part) selectPart(part.id)
   }} />
 }
 
-class ModelErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class ModelErrorBoundary extends Component<{ children: ReactNode; onReady: () => void }, { failed: boolean }> {
   state = { failed: false }
 
   static getDerivedStateFromError() { return { failed: true } }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo) {}
+  componentDidCatch(_error: Error, _info: ErrorInfo) { this.props.onReady() }
 
   render() {
     if (this.state.failed) {
@@ -88,6 +91,6 @@ class ModelErrorBoundary extends Component<{ children: ReactNode }, { failed: bo
   }
 }
 
-export function DroneModel() {
-  return <ModelErrorBoundary><LoadedDrone /></ModelErrorBoundary>
+export function DroneModel({ onReady }: { onReady: () => void }) {
+  return <ModelErrorBoundary onReady={onReady}><LoadedDrone onReady={onReady} /></ModelErrorBoundary>
 }
