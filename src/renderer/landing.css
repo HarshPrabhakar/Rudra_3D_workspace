@@ -1,0 +1,15 @@
+body:has(.hero-landing){min-width:0;overflow:hidden}
+.hero-landing{position:relative;width:100vw;height:100vh;min-height:500px;overflow:hidden;background:#030503;--pointer-x:0px;--pointer-y:0px;--glow-x:50%;--glow-y:50%;transition:opacity .42s ease,transform .42s ease}
+.hero-landing::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse 28% 34% at var(--glow-x) var(--glow-y),#90a66b24 0,transparent 100%);mix-blend-mode:screen;opacity:.62;transition:opacity .3s ease}
+.hero-artwork{position:absolute;inset:-1%;width:102%;height:102%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none;transform:translate3d(calc(var(--pointer-x)*-.32),calc(var(--pointer-y)*-.32),0) scale(1.006);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+/* The reference artwork includes navigation text; mask that area to keep this landing page navigation-free. */
+.hero-nav-mask{position:absolute;z-index:3;top:2.4%;right:2.5%;width:24.3%;height:5.8%;background:#030503;transform:translate3d(calc(var(--pointer-x)*-.32),calc(var(--pointer-y)*-.32),0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+/* Continue is drawn in the reference artwork; this transparent semantic button keeps the artwork exact and the action real. */
+.hero-continue-hitbox{position:absolute;z-index:4;right:1.8%;bottom:4.4%;width:12.8%;height:9.4%;border:1px solid transparent;border-radius:3px;background:transparent;cursor:pointer;transform:translate3d(calc(var(--pointer-x)*-.32),calc(var(--pointer-y)*-.32),0);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .2s,border-color .2s,box-shadow .2s}
+.hero-continue-hitbox:hover{background:#d9ddd00c;border-color:#d9ddd033;box-shadow:0 0 24px #bcc99b18}
+.hero-continue-hitbox:focus-visible{outline:2px solid #d6d8c5;outline-offset:3px;background:#d9ddd012}
+.hero-landing.is-leaving{opacity:0;transform:scale(1.015);pointer-events:none}
+.app-shell{animation:inspection-arrive .45s ease both}
+@keyframes inspection-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-aspect-ratio:4/3){.hero-artwork{object-fit:cover;object-position:center}.hero-nav-mask{width:29%;right:1.5%}.hero-continue-hitbox{right:1%;width:18%;bottom:3%;height:11%}}
+@media(prefers-reduced-motion:reduce){.hero-landing,.hero-artwork,.hero-nav-mask,.hero-continue-hitbox,.app-shell{transition:none;animation:none;transform:none}.hero-landing::after{display:none}}
